@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or "Blockchain App" }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #f4f6f8;
+        }
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg,#0f172a,#020617);
+            color: white;
+            padding: 24px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        .menu a {
+            display: block;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #e5e7eb;
+        }
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255,255,255,0.12);
+        }
+        .content {
+            flex: 1;
+            padding: 40px;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">🎓 Blockchain</div>
+
+        <div class="menu">
+
+    {% if session.role == "teacher" %}
+        <a href="/teacher">Quản lý điểm</a>
+    {% endif %}
+
+    {% if session.role == "student" %}
+        <a href="/lookup">Tra cứu điểm</a>
+    {% endif %}
+
+    <a href="/verify">Xác thực điểm</a>
+    <a href="/explorer">Blockchain Explorer</a>
+    <a href="/logout">Đăng xuất</a>
+
+        </div>
+
+    </aside>
+
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

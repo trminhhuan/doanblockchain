@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:500px;">
+    <h2>Xác thực điểm sinh viên</h2>
+
+    <form method="POST">
+        <input name="student_id" placeholder="Mã sinh viên" required>
+        <input name="subject" placeholder="Môn học" required>
+        <button>Xác thực</button>
+    </form>
+
+    {% if result %}
+        <p><b>Trạng thái:</b> {{ result.status }}</p>
+        {% if result.hash %}
+            <p><b>Block:</b> {{ result.block }}</p>
+            <p><b>Hash:</b> {{ result.hash }}</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+{% endblock %}

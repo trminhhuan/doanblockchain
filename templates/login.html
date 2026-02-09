@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="content">
+    <div class="card">
+        <h1>Đăng nhập hệ thống</h1>
+
+        <form method="post">
+            <input name="username" placeholder="Tên đăng nhập">
+            <input name="password" type="password" placeholder="Mật khẩu">
+            <button>Đăng nhập</button>
+        </form>
+
+        {% if error %}
+        <p style="color:red">{{ error }}</p>
+        {% endif %}
+
+        <hr>
+        <p><b>Demo:</b></p>
+        <p>👨‍🏫 teacher / 123</p>
+        <p>🎓 student / 123</p>
+    </div>
+</div>
+
+</body>
+</html>

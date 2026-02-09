@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockchain Explorer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .block {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 6px solid #2196f3;
+        }
+
+        .genesis {
+            border-left-color: #4caf50;
+        }
+
+        .block h3 {
+            margin-top: 0;
+            color: #2196f3;
+        }
+
+        .genesis h3 {
+            color: #4caf50;
+        }
+
+        .row {
+            margin-bottom: 6px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .hash {
+            font-family: monospace;
+            font-size: 13px;
+            background: #f1f1f1;
+            padding: 6px;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+
+        .data-box {
+            background: #eef3f7;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2196f3;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔗 Blockchain Explorer</h1>
+
+<div class="container">
+
+    <div class="top-bar">
+        <div>📦 Tổng block: <b>{{ blocks|length }}</b></div>
+        <div>
+            <a href="/teacher">⬅ Quản lý</a> |
+            <a href="/verify">🔍 Xác thực</a> |
+            <a href="/logout">🚪 Đăng xuất</a>
+        </div>
+    </div>
+
+    {% for block in blocks %}
+    <div class="block {% if block.index == 0 %}genesis{% endif %}">
+        <h3>
+            Block #{{ block.index }}
+            {% if block.index == 0 %}(Genesis){% endif %}
+        </h3>
+
+        <div class="row">
+            <span class="label">⏰ Thời gian:</span>
+            {{ block.timestamp }}
+        </div>
+
+        <div class="row">
+            <span class="label">🔑 Hash:</span>
+            <div class="hash">{{ block.hash }}</div>
+        </div>
+
+        <div class="row">
+            <span class="label">⛓ Previous Hash:</span>
+            <div class="hash">{{ block.prev_hash }}</div>
+        </div>
+
+        <div class="data-box">
+            <span class="label">📄 Dữ liệu:</span>
+            {% if block.data is string %}
+                <p>{{ block.data }}</p>
+            {% else %}
+                <ul>
+                    <li><b>MSSV:</b> {{ block.data.student_id }}</li>
+                    <li><b>Môn học:</b> {{ block.data.subject }}</li>
+                    <li><b>Điểm:</b> {{ block.data.score }}</li>
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

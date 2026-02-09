@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:500px;">
+    <h2>📊 Tra cứu điểm</h2>
+
+    <form method="POST">
+        <input name="student_id" placeholder="Nhập mã sinh viên" required>
+        <button>Tra cứu</button>
+    </form>
+
+    {% if result %}
+        <hr>
+        <p><b>MSSV:</b> {{ result.student_id }}</p>
+        <p><b>Môn học:</b> {{ result.subject }}</p>
+        <p><b>Điểm:</b> {{ result.score }}</p>
+    {% elif result == none and request.method == "POST" %}
+        <p style="color:red;">❌ Không tìm thấy điểm</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>👨‍🏫 Quản lý điểm sinh viên</h2>
+
+    <form method="POST" action="/add">
+        <input name="student_id" placeholder="Mã sinh viên" required>
+        <input name="subject" placeholder="Môn học" required>
+        <input name="score" placeholder="Điểm" required>
+        <button type="submit">Lưu lên Blockchain</button>
+    </form>
+</div>
+
+{% endblock %}
